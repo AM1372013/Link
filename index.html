@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#130E1B">
+<title>Sorry Miss</title>
+<meta name="description" content="A personal apology to Miss, from Arslan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one calm column on a grain-textured ground. Giant left-aligned apology over drifting rose and violet light, a turning seal, a short letter, an outlined marquee, ruled promises, a tilting forgiveness card, then a large signature. */
+:root {
+  --bg: #F7F2F8;
+  --fg: #251A2F;
+  --muted: #65566F;
+  --card: rgba(255, 255, 255, 0.78);
+  --line: #DED2E4;
+  --accent: #B93A62;
+  --accent-fg: #FFFFFF;
+  --gold: #946E3A;
+  --orb-a: rgba(215, 85, 125, 0.30);
+  --orb-b: rgba(130, 100, 190, 0.28);
+  --spot: rgba(185, 58, 98, 0.12);
+  --grain: 0.05;
+  --shadow: 0 40px 80px -40px rgba(70, 30, 90, 0.45);
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #130E1B;
+    --fg: #F4EDF7;
+    --muted: #AC9EBB;
+    --card: rgba(34, 24, 46, 0.72);
+    --line: #3A2D52;
+    --accent: #F28AA6;
+    --accent-fg: #2B0F1B;
+    --gold: #D9BB8C;
+    --orb-a: rgba(242, 138, 166, 0.30);
+    --orb-b: rgba(130, 100, 215, 0.34);
+    --spot: rgba(242, 138, 166, 0.10);
+    --grain: 0.09;
+    --shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.9);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #130E1B;
+  --fg: #F4EDF7;
+  --muted: #AC9EBB;
+  --card: rgba(34, 24, 46, 0.72);
+  --line: #3A2D52;
+  --accent: #F28AA6;
+  --accent-fg: #2B0F1B;
+  --gold: #D9BB8C;
+  --orb-a: rgba(242, 138, 166, 0.30);
+  --orb-b: rgba(130, 100, 215, 0.34);
+  --spot: rgba(242, 138, 166, 0.10);
+  --grain: 0.09;
+  --shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.9);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+/* grain */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: var(--grain);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.wrap {
+  position: relative;
+  width: 100%;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 2.5rem);
+  padding-bottom: 4.5rem;
+  --mx: 70%;
+  --my: 20%;
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+  animation: drift 20s ease-in-out infinite alternate;
+}
+.orb.a { width: 24rem; height: 24rem; background: var(--orb-a); top: -8rem; right: -8rem; }
+.orb.b { width: 28rem; height: 28rem; background: var(--orb-b); bottom: -12rem; left: -10rem; animation-delay: -8s; }
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-3rem, 2.5rem) scale(1.12); }
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(22rem 22rem at var(--mx) var(--my), var(--spot), transparent 70%);
+}
+.hero-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+.eyebrow {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+.theme {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--fg);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.theme:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.seal { width: 6.5rem; height: 6.5rem; flex: none; color: var(--gold); }
+.seal .ring-text { transform-origin: 60px 60px; animation: spin 50s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3.7rem, 18vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  margin: 0 0 2rem;
+  text-wrap: balance;
+}
+h1 em {
+  font-style: italic;
+  background: linear-gradient(100deg, var(--accent), var(--gold) 120%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.08em;
+}
+.rule { width: 5rem; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); margin: 0 0 1.5rem; }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 30rem; margin: 0; }
+.rise { animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d, 0s); }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Letter */
+.letter { padding-block: 3.5rem 2rem; }
+.letter .wrap { padding-left: max(18px, env(safe-area-inset-left, 0px)); }
+.letter p {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 5vw, 1.95rem);
+  line-height: 1.42;
+  margin: 0 0 1.35rem;
+  max-width: 37rem;
+}
+.letter p:first-child::first-letter { color: var(--accent); }
+.letter p:last-child { color: var(--muted); }
+
+/* Marquee */
+.marquee {
+  overflow: hidden;
+  padding-block: 1.25rem;
+  border-block: 1px solid var(--line);
+  margin-block: 1.5rem 3rem;
+}
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide 38s linear infinite;
+}
+.track span {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(2.2rem, 8vw, 3.6rem);
+  line-height: 1.1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--gold);
+  white-space: nowrap;
+  padding-right: 2.5rem;
+}
+.track span::after { content: "\2726"; margin-left: 2.5rem; color: var(--accent); -webkit-text-stroke: 0; font-style: normal; font-size: 0.5em; vertical-align: middle; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* Promises */
+.promises { padding-block: 0 4rem; }
+.label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 1.1rem;
+}
+.promise-list { margin: 0; padding: 0; }
+.promise {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.6rem;
+  border-top: 1px solid var(--line);
+}
+.promise:last-child { border-bottom: 1px solid var(--line); }
+.promise dt {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.85rem;
+  line-height: 1.1;
+  color: var(--accent);
+  transition: transform 0.4s ease;
+}
+.promise:hover dt { transform: translateX(6px); }
+.promise dd { margin: 0; }
+
+/* Forgive card */
+.forgive { padding-bottom: 4.5rem; perspective: 1200px; }
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  border-radius: 1.75rem;
+  padding: 2.75rem 1.6rem 1.6rem;
+  box-shadow: var(--shadow);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--accent), transparent);
+}
+.card h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 9.5vw, 3.3rem);
+  line-height: 1.02;
+  margin: 0 0 0.85rem;
+  text-wrap: balance;
+}
+.card p { margin: 0; color: var(--muted); max-width: 30rem; }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: 0.8rem;
+  min-height: 11.5rem;
+}
+.btn {
+  font: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 999px;
+  padding: 0.95rem 1.6rem;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.btn.yes {
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, var(--gold)));
+  border-color: transparent;
+  color: var(--accent-fg);
+  box-shadow: 0 12px 28px -12px var(--accent);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.btn.yes:hover { transform: translateY(-2px); box-shadow: 0 18px 34px -12px var(--accent); }
+.btn.no { transition: transform 0.22s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.hint { min-height: 1.5rem; margin-top: -0.5rem !important; font-size: 0.9rem; color: var(--gold) !important; }
+.result { padding-bottom: 1rem; }
+.result h2 {
+  background: linear-gradient(100deg, var(--accent), var(--gold) 120%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.result p { margin-bottom: 0.5rem; }
+
+/* Signature */
+footer { padding-block: 0 5rem; }
+footer .with { margin: 0; color: var(--muted); font-size: 0.95rem; }
+footer .sig {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(3.4rem, 16vw, 6rem);
+  line-height: 1.1;
+  margin: 0.25rem 0 0.5rem;
+  background: linear-gradient(100deg, var(--accent), var(--gold) 130%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.1em;
+}
+footer .small { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+#petals { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
+
+@media (max-width: 32rem) {
+  .promise { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+  .btn { padding: 0.95rem 1.25rem; }
+  .seal { width: 5rem; height: 5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .orb, .seal .ring-text, .track, .rise { animation: none; }
+  .card, .btn.no, .btn.yes, .promise dt { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="hero">
+  <span class="orb a" aria-hidden="true"></span>
+  <span class="orb b" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="hero-top rise">
+      <p class="eyebrow">A note from Arslan</p>
+      <button class="theme" id="theme" type="button" aria-label="Switch light and dark theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5"/>
+          <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/>
+        </svg>
+      </button>
+      <svg class="seal" viewBox="0 0 120 120" role="img" aria-label="Sorry Miss seal">
+        <defs>
+          <path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/>
+        </defs>
+        <g class="ring-text">
+          <text font-size="9.5" font-weight="600" fill="currentColor" font-family="Manrope, system-ui, sans-serif">
+            <textPath href="#circ" textLength="272" lengthAdjust="spacing">SORRY MISS · SORRY MISS · SORRY MISS ·</textPath>
+          </text>
+        </g>
+        <circle cx="60" cy="60" r="29" fill="none" stroke="currentColor" stroke-width="0.8"/>
+        <text x="60" y="71" text-anchor="middle" font-size="32" font-style="italic" fill="currentColor" font-family="'Instrument Serif', Georgia, serif">A</text>
+      </svg>
+    </div>
+    <h1 class="rise" style="--d:0.1s">I'm sorry, <em>Miss.</em></h1>
+    <div class="rule rise" style="--d:0.2s"></div>
+    <p class="lede rise" style="--d:0.3s">For my misbehavior, and for letting you down. It was my mistake, and I wanted to say it properly.</p>
+  </div>
+</header>
+
+<main>
+  <section class="letter">
+    <div class="wrap">
+      <p>You have always been patient with me, and I answered that with misbehavior. I am truly sorry.</p>
+      <p>I'm not going to hide behind an excuse, because there isn't a good one. I understand why it was wrong, and I'm sorry for the trouble and for the disrespect.</p>
+      <p>Your trust and your time mean a lot to me.</p>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Sorry, Miss</span><span>Maaf kijiye</span><span>Mujhe afsos hai</span><span>Sorry, Miss</span>
+      <span>Sorry, Miss</span><span>Maaf kijiye</span><span>Mujhe afsos hai</span><span>Sorry, Miss</span>
+    </div>
+  </div>
+
+  <section class="promises">
+    <div class="wrap">
+      <p class="label">What I promise</p>
+      <dl class="promise-list">
+        <div class="promise">
+          <dt>I own it.</dt>
+          <dd>The mistake was mine. I won't blame anyone or anything else.</dd>
+        </div>
+        <div class="promise">
+          <dt>I'll make it right.</dt>
+          <dd>If there is something I can redo, finish or repair, tell me and I'll do it.</dd>
+        </div>
+        <div class="promise">
+          <dt>I'll behave better.</dt>
+          <dd>It won't happen again. You will see it in my work and in the way I act in class.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="forgive">
+    <div class="wrap">
+      <div class="card" id="card">
+        <div id="ask">
+          <h2>Will you forgive me, Miss?</h2>
+          <p>I'll understand if you need time. I only wanted you to know I mean it.</p>
+          <div class="actions" id="actions">
+            <button class="btn yes" id="yes" type="button">Yes, I forgive you</button>
+            <button class="btn no" id="no" type="button">Not yet</button>
+          </div>
+          <p class="hint" id="hint" aria-live="polite"></p>
+        </div>
+        <div class="result" id="resYes" hidden>
+          <h2>Thank you, Miss.</h2>
+          <p>I won't forget this. Shukriya for your patience and for giving me another chance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="with">With respect,</p>
+    <p class="sig">Arslan</p>
+    <p class="small">Mujhe dil se afsos hai, Miss.</p>
+  </div>
+</footer>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Theme toggle */
+  var themeBtn = document.getElementById('theme');
+  try {
+    var saved = localStorage.getItem('sorry-theme');
+    if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var cur = root.getAttribute('data-theme') ||
+      (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('sorry-theme', next); } catch (e) {}
+  });
+
+  /* Pointer light in the hero and a gentle tilt on the card (mouse only) */
+  var hero = document.getElementById('hero');
+  var card = document.getElementById('card');
+  hero.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var r = hero.getBoundingClientRect();
+    hero.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+  if (!reduce) {
+    card.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var r = card.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - 0.5;
+      var py = (e.clientY - r.top) / r.height - 0.5;
+      card.style.setProperty('--ry', (px * 4).toFixed(2) + 'deg');
+      card.style.setProperty('--rx', (-py * 4).toFixed(2) + 'deg');
+    });
+    card.addEventListener('pointerleave', function () {
+      card.style.setProperty('--ry', '0deg');
+      card.style.setProperty('--rx', '0deg');
+    });
+  }
+
+  /* "Not yet" never completes: every hover, press or tap sends it up or down. */
+  var ask = document.getElementById('ask');
+  var resYes = document.getElementById('resYes');
+  var yes = document.getElementById('yes');
+  var no = document.getElementById('no');
+  var hint = document.getElementById('hint');
+  var dir = 1;
+  var tries = 0;
+  var hints = [
+    '',
+    '',
+    'It seems to only go up and down.',
+    'Almost caught it. It slipped away again.',
+    'Only one button is willing to be pressed, Miss.'
+  ];
+
+  function dodge() {
+    dir = -dir;
+    tries += 1;
+    var dy = dir * (28 + Math.random() * 12);
+    var dx = (Math.random() - 0.5) * 36;
+    no.style.transform = 'translate(' + dx.toFixed(0) + 'px,' + dy.toFixed(0) + 'px)';
+    hint.textContent = hints[Math.min(tries, hints.length - 1)];
+  }
+  no.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') dodge(); });
+  no.addEventListener('pointerdown', function (e) { e.preventDefault(); dodge(); });
+  no.addEventListener('click', function (e) { e.preventDefault(); dodge(); });
+
+  /* Rose petals on Yes */
+  var canvas = document.getElementById('petals');
+  function petals() {
+    if (reduce || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    var dpr = window.devicePixelRatio || 1;
+    var w = window.innerWidth, h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.scale(dpr, dpr);
+    var cs = getComputedStyle(root);
+    var colors = [cs.getPropertyValue('--accent').trim(), cs.getPropertyValue('--gold').trim(), cs.getPropertyValue('--fg').trim()];
+    var list = [];
+    for (var i = 0; i < 80; i++) {
+      list.push({
+        x: Math.random() * w,
+        y: -20 - Math.random() * h * 0.6,
+        r: 5 + Math.random() * 8,
+        vy: 1.4 + Math.random() * 1.8,
+        vx: (Math.random() - 0.5) * 1.2,
+        rot: Math.random() * 6.28,
+        vr: (Math.random() - 0.5) * 0.08,
+        sway: Math.random() * 6.28,
+        c: colors[i % 3],
+        a: i % 3 === 2 ? 0.35 : 0.9
+      });
+    }
+    var start = performance.now();
+    function frame(t) {
+      var el = t - start;
+      ctx.clearRect(0, 0, w, h);
+      var alive = false;
+      for (var i = 0; i < list.length; i++) {
+        var p = list[i];
+        p.sway += 0.04;
+        p.x += p.vx + Math.sin(p.sway) * 0.6;
+        p.y += p.vy;
+        p.rot += p.vr;
+        if (p.y < h + 20) alive = true;
+        var fade = el > 4200 ? Math.max(0, 1 - (el - 4200) / 1200) : 1;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = p.a * fade;
+        ctx.fillStyle = p.c;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, 6.2832);
+        ctx.fill();
+        ctx.restore();
+      }
+      if (alive && el < 5400) requestAnimationFrame(frame);
+      else ctx.clearRect(0, 0, w, h);
+    }
+    requestAnimationFrame(frame);
+  }
+  yes.addEventListener('click', function () {
+    ask.hidden = true;
+    resYes.hidden = false;
+    petals();
+  });
+})();
+</script>
+</body>
+</html>
